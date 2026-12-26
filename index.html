@@ -12531,14 +12531,14 @@ onValue(r('sh_products'), snap => {
 // Products linked to a Firebase seller are hidden from the main storefront
 // and only shown on that seller's dedicated profile page.
 window.SELLER_ONLINE_STATUS = window.SELLER_ONLINE_STATUS || {};
-onValue(r('sh_sellers'), snap => {
+onValue(r('sh_sellers_public'), snap => {
   const list = snap2arr(snap);
 
   // ── Rebuild FB_SELLERS global (keyed by Firebase record id) ──
   window.FB_SELLERS = {};
   list.forEach(fs => {
     // Normalise phone
-    const phone = fs.phone || '';
+    const phone = fs.whatsapp || '';
     fbSellerByPhone[phone] = fs;
 
     // Store keyed by Firebase id (the key field from snap2arr)
@@ -12547,7 +12547,7 @@ onValue(r('sh_sellers'), snap => {
       ...fs,
       fbKey,
       emoji: fs.emoji || '🏪',
-      tagline: fs.notes || fs.tagline || '',
+      tagline: fs.tagline || '',
       location: fs.location || 'Vihiga County',
       rating: fs.rating || 4.8,
       sales: fs.sales || 0,
@@ -12561,13 +12561,13 @@ onValue(r('sh_sellers'), snap => {
       SELLERS.forEach(ss => {
         const ssPhone = ss.wa ? '0' + ss.wa.slice(3) : null;
         if (ssPhone === phone || normName(ss.name).includes(normName(fs.name)) || normName(fs.name).includes(normName(ss.name))) {
-          if (fs.phone) ss.wa = '254' + fs.phone.replace(/^0/, '');
+          if (fs.whatsapp) ss.wa = '254' + fs.whatsapp.replace(/^0/, '');
           if (fs.pic) {
             if (!window.SELLER_PROFILE_PICS) window.SELLER_PROFILE_PICS = {};
             window.SELLER_PROFILE_PICS[ss.id] = fs.pic;
           }
           if (typeof fs.online !== 'undefined') window.SELLER_ONLINE_STATUS[ss.id] = !!fs.online;
-          if (fs.notes) ss.tagline = fs.notes;
+          if (fs.tagline) ss.tagline = fs.tagline;
         }
       });
     }
