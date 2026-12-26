@@ -13,7 +13,7 @@
   try { window.history.replaceState(null, null, clean + window.location.hash); } catch(e){}
 })();
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <!-- ═══ PRIMARY SEO ═══ -->
 <title>Soko Huru — Online Market Serem Vihiga | Order Mboga, Nyama, Mtumba & Gas | Delivery Kenya</title>
@@ -3332,6 +3332,29 @@ html.splash-on,html.splash-on body{overflow:hidden!important;height:100%;}
   .ci>div:nth-child(2){flex-basis:calc(100% - 60px);}
   .ciqw{order:3;} .ci>div:last-child{order:4;}
 }
+</style>
+
+<!-- Soko Huru mobile viewport hardening -->
+<style id="sh-mobile-viewport-fix">
+  *,*::before,*::after{box-sizing:border-box;}
+  html{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip;}
+  body>*,main,header,footer,section,nav,article,aside,div{min-width:0;}
+  img,video,iframe,canvas,svg{max-width:100%;}
+  input,select,textarea,button{max-width:100%;font-size:16px;}
+  @supports not (overflow:clip){html,body{overflow-x:hidden;}}
+  @media screen and (max-width:768px){
+    html,body{min-width:320px;width:100%;}
+    #nav{left:0;right:0;width:100%;max-width:100%;padding-left:12px;padding-right:12px;}
+    .container,.section,.page,main{width:100%;max-width:100%;min-width:0;}
+    .pgrid,.cat-layout,.cat-strip,.mtumba-strip,.sellers-grid{min-width:0;}
+    .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .item-modal-overlay,#seller-modal-overlay,#gas-modal-overlay,#promo-overlay,#adpop-overlay{padding-left:12px;padding-right:12px;}
+  }
+  @media screen and (max-width:360px){
+    .sec,.secsm,.dsec{padding-left:12px!important;padding-right:12px!important;}
+    .pgrid{gap:8px;}
+  }
 </style>
 </head>
 <style id="mobile-viewport-fix">
