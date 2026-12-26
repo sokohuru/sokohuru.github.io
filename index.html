@@ -3334,6 +3334,15 @@ html.splash-on,html.splash-on body{overflow:hidden!important;height:100%;}
 }
 </style>
 </head>
+<style id="mobile-viewport-fix">
+html, body { width:100%; max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+img, video, iframe, canvas, svg { max-width:100%; }
+@media (max-width:768px) {
+ input, select, textarea, .search-wrap input, .hero-search input { font-size:16px !important; }
+ input, select, textarea { max-width:100%; }
+ .container, .section, .page, main { min-width:0; max-width:100%; }
+}
+</style>
 <body>
 <!-- ══════ SPLASH SCREEN ══════ -->
 <div id="shsplash" role="img" aria-label="Soko Huru — Soko jipya. Teknolojia Mpya">
