@@ -3398,6 +3398,38 @@ body:has(#ck-banner.show){padding-bottom:100px;}
 }
 </style>
 
+
+<style id="soko-digital-market-branding-v2">
+/* Digital Market: polished seller storefront branding */
+#sellers-grid .market-plan{background:linear-gradient(180deg,#f3f7f1 0%,#edf2eb 100%);border:1px solid #dce7dc;border-radius:24px;padding:clamp(12px,2vw,24px);box-shadow:0 16px 44px rgba(20,55,35,.08)}
+#sellers-grid .market-entrance{background:radial-gradient(circle at 85% 10%,rgba(232,180,72,.22),transparent 32%),linear-gradient(125deg,#103d2b,#17613e 68%,#23734a);border-radius:20px;padding:clamp(22px,4vw,42px);color:#fff;overflow:hidden;position:relative}
+#sellers-grid .market-entrance:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-65px;top:-95px;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025)}
+#sellers-grid .me-title{font-size:clamp(25px,4vw,38px);font-weight:900;letter-spacing:-.04em}
+#sellers-grid .me-sub{color:#d9eadb;font-weight:600}
+#sellers-grid .market-row{gap:18px;align-items:stretch}
+#sellers-grid .market-stall{border:1px solid #e0e8df;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 7px 22px rgba(18,55,34,.08);transition:transform .22s ease,box-shadow .22s ease}
+#sellers-grid .market-stall:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(18,55,34,.15)}
+#sellers-grid .ms-canopy{background:linear-gradient(120deg,var(--mc),color-mix(in srgb,var(--mc),#111 22%));min-height:54px}
+#sellers-grid .ms-window{height:180px;position:relative;overflow:hidden;background:#e8eee7}
+#sellers-grid .ms-window>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+#sellers-grid .market-stall:hover .ms-window>img{transform:scale(1.055)}
+#sellers-grid .ms-window-ov{background:linear-gradient(180deg,transparent 48%,rgba(8,28,18,.38))}
+#sellers-grid .ms-counter{padding:15px 16px 17px}
+#sellers-grid .ms-name{font-size:17px;font-weight:850;color:#173c2a}
+#sellers-grid .ms-meta{color:#68786d}
+#sellers-grid .ms-chip,#sellers-grid .ms-peek-chip{border-radius:999px}
+#sellers-grid .ms-enter-btn{border-radius:999px;background:#17613e;color:white;padding:9px 16px;font-weight:800}
+#sellers-grid .market-discovery{margin:22px 0;padding:20px;border:1px solid #dce7dc;border-radius:18px;background:#fff}
+#sellers-grid .md-kicker{color:#b17a20;font-size:11px;font-weight:900;letter-spacing:.14em}
+#sellers-grid .md-top h2{color:#163d2a;margin:4px 0;font-size:24px}
+#sellers-grid .md-top p{color:#68786d;margin:0}
+#sellers-grid .md-filter,#sellers-grid .md-chip{border-radius:999px;border:1px solid #d9e4d9;padding:8px 13px;background:#f7faf6;color:#244c35;font-weight:700}
+#sellers-grid .md-filter.active,#sellers-grid .md-chip.active{background:#17613e;color:white;border-color:#17613e}
+#sellers-grid .market-stall[hidden],#sellers-grid .market-row[hidden],#sellers-grid .market-section-hdr[hidden],#sellers-grid .market-path[hidden]{display:none!important}
+@media(max-width:700px){#sellers-grid .market-plan{padding:10px;border-radius:18px}#sellers-grid .market-row{gap:11px}#sellers-grid .ms-window{height:145px}#sellers-grid .ms-counter{padding:12px}#sellers-grid .market-discovery{padding:15px}}
+@media(max-width:380px){#sellers-grid .ms-window{height:125px}}
+@media(prefers-reduced-motion:reduce){#sellers-grid .market-stall,#sellers-grid .ms-window>img{transition:none!important}}
+</style>
 </head>
 <body>
 <nav id="nav" class="nav-hero nav-init">
@@ -8365,10 +8397,18 @@ window.renderSellerGrid = function() {
   // ── Build individual market stall ──
   function buildMarketStall(s, stallNum, color) {
     const profilePic = (window.SELLER_PROFILE_PICS || {})[s.id] || (window.SELLER_PROFILE_PICS || {})[s.fbKey] || null;
-    const bannerUrl  = (window.SELLER_BANNER_OVERRIDE || {})[s.id] || (window.SELLER_BANNER_OVERRIDE || {})[s.fbKey] || null;
     const isOnline   = !!(window.SELLER_ONLINE_STATUS || {})[s.fbKey] || !!(window.SELLER_ONLINE_STATUS || {})[s.id];
     const prodCount  = BASE.filter(p => p._fbSellerId === s.fbKey || p._fbSellerId === s.id).length;
     const cats       = (s.cats || s.categories || []);
+    const customBanner = (window.SELLER_BANNER_OVERRIDE || {})[s.id] || (window.SELLER_BANNER_OVERRIDE || {})[s.fbKey] || null;
+    const catText = (Array.isArray(cats) ? cats.join(' ') : String(cats || '')).toLowerCase();
+    const visualByCategory = [
+      {keys:['mtumba','fashion','boutique','clothes','shoes','bags','jerseys','wear'],url:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=75'},
+      {keys:['vegetable','fruit','fresh','fish','butchery','egg','dairy','grain','food','bakery','beverage','kitchen'],url:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=75'},
+      {keys:['electronic','phone','tech','solar'],url:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=75'},
+      {keys:['home','furniture','decor','mali mali','general shop'],url:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=75'}
+    ];
+    const bannerUrl = customBanner || ((visualByCategory.find(v => v.keys.some(k => catText.includes(k))) || {}).url) || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=75';
     const ratingAgg  = window.sellerRatingAgg ? window.sellerRatingAgg(s.fbKey) : null;
     const rating     = ratingAgg ? ratingAgg.rating : (parseFloat(s.rating) || 4.8);
     const reviewCnt  = ratingAgg ? ratingAgg.reviews : (s.reviews || 0);
