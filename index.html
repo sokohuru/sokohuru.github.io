@@ -8648,8 +8648,15 @@ window.renderSellerGrid = function() {
     'SPECIALTY ROW','EAST WING AISLE','WEST WING PATH','CENTRE AISLE',
   ];
 
+  function normaliseSellerCats(s) {
+    const raw = s && (s.cats || s.categories || s.category || []);
+    if (Array.isArray(raw)) return raw.map(v => String(v || '').trim()).filter(Boolean);
+    if (typeof raw === 'string') return raw.split(/[,|;]/).map(v => v.trim()).filter(Boolean);
+    return [];
+  }
+
   function getSectionLabel(rowSellers) {
-    const allCats = rowSellers.flatMap(s => s.cats || s.categories || []);
+    const allCats = rowSellers.flatMap(normaliseSellerCats);
     const foodCats = ['Vegetables','Fruits','Fresh Fish','Butchery Meat','Butchery Chicken','Dairy & Eggs','Egg Depot','Grains','Pantry','Bakery','Beverages'];
     const fashionCats = ["Mtumba Men's","Mtumba Women's","Mtumba Kids","Mtumba Shoes","Mtumba Bags","Boutique Clothes","Football Jerseys & 3D Tees","Beauty & Skincare","Hair Products"];
     const genCats = ['Mali Mali','General Shop Supplies','Baby Products','Agricultural Inputs','Solar & Energy','Automotive','Hardware & Building'];
@@ -8664,20 +8671,24 @@ window.renderSellerGrid = function() {
     const profilePic = (window.SELLER_PROFILE_PICS || {})[s.id] || (window.SELLER_PROFILE_PICS || {})[s.fbKey] || null;
     const isOnline   = !!(window.SELLER_ONLINE_STATUS || {})[s.fbKey] || !!(window.SELLER_ONLINE_STATUS || {})[s.id];
     const prodCount  = BASE.filter(p => p._fbSellerId === s.fbKey || p._fbSellerId === s.id).length;
-    const cats       = (s.cats || s.categories || []);
+    const cats       = normaliseSellerCats(s);
     const customBanner = (window.SELLER_BANNER_OVERRIDE || {})[s.id] || (window.SELLER_BANNER_OVERRIDE || {})[s.fbKey] || null;
-    const catText = (Array.isArray(cats) ? cats.join(' ') : String(cats || '')).toLowerCase();
-    // Category-led stall identity: use existing seller categories only; custom seller banners always win.
+    const catText = cats.join(' ').toLowerCase();
+    // Use a different editorial image for each real seller category. A seller-uploaded banner always wins.
     const visualByCategory = [
       {type:'fashion',keys:['mtumba','fashion','boutique','clothes','shoes','bags','jerseys','wear'],url:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=75'},
-      {type:'fresh-food',keys:['vegetable','fruit','fresh','fish','butchery','egg','dairy','grain','food','bakery','beverage','kitchen'],url:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=75'},
-      {type:'technology',keys:['electronic','phone','tech','solar'],url:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=75'},
+      {type:'fresh-produce',keys:['vegetable','fruit','fresh produce','farmers market','greens'],url:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=75'},
+      {type:'fish-meat',keys:['fish','butchery','meat','chicken','eggs','dairy'],url:'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=900&q=75'},
+      {type:'bakery-food',keys:['food','bakery','beverage','kitchen','restaurant','fast food'],url:'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=75'},
+      {type:'technology',keys:['electronic','phone','tech','computer','solar'],url:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=75'},
       {type:'home-living',keys:['home','furniture','decor','mali mali','general shop'],url:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=75'},
       {type:'beauty',keys:['beauty','skincare','hair product','cosmetic'],url:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=75'},
-      {type:'agriculture',keys:['agricultural','farm','seed','fertilizer','animal feed'],url:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=75'},
+      {type:'agriculture',keys:['agricultural','farm','seed','fertilizer','animal feed','nursery'],url:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=75'},
       {type:'hardware',keys:['hardware','building','paint','carpentry','tools'],url:'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=75'},
       {type:'automotive',keys:['automotive','vehicle','motor','spare part'],url:'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=75'},
-      {type:'baby-family',keys:['baby','kids','children'],url:'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=75'}
+      {type:'baby-family',keys:['baby','kids','children'],url:'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=75'},
+      {type:'books-stationery',keys:['book','stationery','school'],url:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=75'},
+      {type:'spices-pantry',keys:['spice','pantry','grain','cereal'],url:'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=75'}
     ];
     const visualTheme = visualByCategory.find(v => v.keys.some(k => catText.includes(k))) || {type:'community',url:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=75'};
     const marketCategory = visualTheme.type;
@@ -13584,7 +13595,7 @@ document.addEventListener('keydown', e => {
       row.forEach((s, i) => {
         const idx = ri * STALLS_PER_ROW + i;
         const color = FALLBACK_COLORS[idx % FALLBACK_COLORS.length];
-        const cats = s.categories || [];
+        const cats = normaliseSellerCats(s);
         const chipHTML = cats.slice(0,3).map(c => `<span class="ms-chip">${c}</span>`).join('') + (cats.length > 3 ? `<span class="ms-chip">+${cats.length-3}</span>` : '');
         const sec2 = String.fromCharCode(65 + ri);
         html += `<div class="market-stall" onclick="showSeller(${s.id})" style="--mc:${color};">
