@@ -3430,6 +3430,45 @@ body:has(#ck-banner.show){padding-bottom:100px;}
 @media(max-width:380px){#sellers-grid .ms-window{height:125px}}
 @media(prefers-reduced-motion:reduce){#sellers-grid .market-stall,#sellers-grid .ms-window>img{transition:none!important}}
 </style>
+<style id="soko-digital-market-brand-refresh">
+/* SOKO HURU — Digital Market visual branding refresh */
+.market-plan{background:linear-gradient(180deg,#f4f7ef 0%,#fff 34%);border-radius:24px;padding:clamp(10px,2vw,24px);overflow:hidden}
+.market-entrance{position:relative;isolation:isolate;overflow:hidden;border-radius:22px!important;padding:clamp(28px,5vw,58px) 20px!important;background:radial-gradient(circle at 82% 18%,rgba(245,184,66,.28),transparent 25%),linear-gradient(125deg,#092f20,#155b3b 58%,#26764b)!important;color:#fff!important;box-shadow:0 16px 40px rgba(13,61,39,.18)}
+.market-entrance:after{content:"";position:absolute;z-index:-1;width:240px;height:240px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-75px;bottom:-155px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.me-title{color:#fff!important;font-size:clamp(25px,4vw,42px)!important;letter-spacing:-.04em}
+.me-sub{color:rgba(255,255,255,.78)!important}
+.me-icons{filter:drop-shadow(0 5px 10px rgba(0,0,0,.18));animation:shFloat 4s ease-in-out infinite}
+.market-section-hdr{margin:26px 4px 12px!important}
+.msh-name{font-weight:800!important;letter-spacing:.01em}
+.market-row{gap:clamp(12px,2vw,22px)!important;align-items:stretch}
+.market-stall{position:relative!important;border:1px solid #e6eadf!important;border-radius:18px!important;overflow:hidden!important;background:#fff!important;box-shadow:0 5px 18px rgba(21,49,31,.07)!important;transition:transform .28s ease,box-shadow .28s ease!important;animation:shRise .55s both}
+.market-stall:hover{transform:translateY(-5px)!important;box-shadow:0 15px 32px rgba(21,49,31,.14)!important}
+.ms-canopy{background:linear-gradient(110deg,var(--mc),color-mix(in srgb,var(--mc),#fff 20%))!important;min-height:48px!important}
+.ms-canopy-name{font-weight:900!important;letter-spacing:.015em;text-shadow:0 1px 4px rgba(0,0,0,.18)}
+.ms-window{height:clamp(145px,18vw,205px)!important;background:#e9eee6!important;overflow:hidden!important}
+.ms-window img{width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .6s cubic-bezier(.2,.7,.2,1)!important}
+.market-stall:hover .ms-window img{transform:scale(1.07)!important}
+.ms-window-ov{background:linear-gradient(0deg,rgba(8,28,18,.46),transparent 65%)!important}
+.ms-av{border:4px solid #fff!important;box-shadow:0 4px 12px rgba(0,0,0,.12)!important}
+.ms-counter{padding:15px!important}
+.ms-name{font-size:17px!important;font-weight:850!important;color:#163b28!important}
+.ms-meta{color:#718074!important}
+.ms-chip,.ms-peek-chip{border-radius:999px!important}
+.ms-enter-btn{border-radius:999px!important;background:#17643d!important;color:#fff!important;font-weight:800!important;padding:9px 16px!important;transition:background .2s,transform .2s!important}
+.ms-enter-btn:hover{background:#0d4329!important;transform:translateX(2px)}
+.ms-lamp.open{box-shadow:0 0 0 4px rgba(41,190,104,.15),0 0 12px rgba(41,190,104,.5)!important}
+.market-discovery{border:1px solid #e5eadf!important;border-radius:18px!important;background:#fff!important;padding:clamp(16px,2.5vw,24px)!important;margin:0 0 20px!important;box-shadow:0 8px 25px rgba(20,55,32,.05)}
+.market-discovery h2{color:#153d29!important;letter-spacing:-.03em}
+.md-chip,.md-filter{border-radius:999px!important;transition:all .2s ease!important}
+.md-chip.active,.md-filter.active{background:#155b39!important;color:#fff!important;border-color:#155b39!important}
+.md-chip:hover,.md-filter:hover{transform:translateY(-1px)}
+.market-stall[hidden],.market-row[hidden],.market-section-hdr[hidden],.market-path[hidden]{display:none!important}
+@keyframes shRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:680px){.market-plan{padding:8px;border-radius:16px}.market-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.ms-window{height:138px!important}.ms-counter{padding:11px!important}.ms-name{font-size:15px!important}.ms-meta{font-size:11px!important}.ms-footer{gap:6px!important;flex-wrap:wrap}.ms-enter-btn{padding:8px 12px!important}.market-entrance{border-radius:16px!important}.market-discovery{border-radius:14px!important}}
+@media(max-width:390px){.market-row{grid-template-columns:1fr!important}.ms-window{height:185px!important}}
+@media(prefers-reduced-motion:reduce){.market-stall,.me-icons,.ms-window img{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <nav id="nav" class="nav-hero nav-init">
