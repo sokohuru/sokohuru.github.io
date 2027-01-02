@@ -13595,7 +13595,7 @@ document.addEventListener('keydown', e => {
       row.forEach((s, i) => {
         const idx = ri * STALLS_PER_ROW + i;
         const color = FALLBACK_COLORS[idx % FALLBACK_COLORS.length];
-        const cats = normaliseSellerCats(s);
+        const cats = Array.isArray(s.categories) ? s.categories : String(s.categories || '').split(/[,|;]/).map(v => v.trim()).filter(Boolean);
         const chipHTML = cats.slice(0,3).map(c => `<span class="ms-chip">${c}</span>`).join('') + (cats.length > 3 ? `<span class="ms-chip">+${cats.length-3}</span>` : '');
         const sec2 = String.fromCharCode(65 + ri);
         html += `<div class="market-stall" onclick="showSeller(${s.id})" style="--mc:${color};">
