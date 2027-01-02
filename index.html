@@ -3469,6 +3469,26 @@ body:has(#ck-banner.show){padding-bottom:100px;}
 @media(max-width:390px){.market-row{grid-template-columns:1fr!important}.ms-window{height:185px!important}}
 @media(prefers-reduced-motion:reduce){.market-stall,.me-icons,.ms-window img{animation:none!important;transition:none!important}}
 </style>
+
+<style id="soko-stall-category-identities">
+/* Distinct visual signatures for market categories; seller content and checkout stay data-driven. */
+#page-sellers .market-stall{--stall-glow:rgba(23,97,62,.12)}
+#page-sellers .market-stall[data-market-category="fashion"]{--stall-glow:rgba(157,39,116,.16)}
+#page-sellers .market-stall[data-market-category="fresh-food"]{--stall-glow:rgba(190,119,22,.18)}
+#page-sellers .market-stall[data-market-category="technology"]{--stall-glow:rgba(34,103,174,.18)}
+#page-sellers .market-stall[data-market-category="home-living"]{--stall-glow:rgba(121,91,62,.17)}
+#page-sellers .market-stall[data-market-category="beauty"]{--stall-glow:rgba(190,53,119,.18)}
+#page-sellers .market-stall[data-market-category="agriculture"]{--stall-glow:rgba(72,133,54,.18)}
+#page-sellers .market-stall[data-market-category="hardware"]{--stall-glow:rgba(82,98,110,.18)}
+#page-sellers .market-stall[data-market-category="automotive"]{--stall-glow:rgba(43,72,105,.18)}
+#page-sellers .market-stall[data-market-category="baby-family"]{--stall-glow:rgba(31,137,177,.18)}
+#page-sellers .market-stall[data-market-category] .ms-window{background:var(--mc,#17613e)}
+#page-sellers .market-stall[data-market-category] .ms-window-ov{background:linear-gradient(180deg,transparent 35%,var(--stall-glow)),linear-gradient(0deg,rgba(5,24,15,.38),transparent 72%)}
+#page-sellers .market-stall[data-market-category] .ms-canopy{background:linear-gradient(120deg,var(--mc,#17613e),color-mix(in srgb,var(--mc,#17613e),#101b14 30%))}
+#page-sellers .market-stall[data-market-category] .ms-enter-btn{box-shadow:0 5px 14px var(--stall-glow);transition:transform .2s ease,box-shadow .2s ease}
+#page-sellers .market-stall[data-market-category] .ms-enter-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px var(--stall-glow)}
+@media(prefers-reduced-motion:reduce){#page-sellers .market-stall[data-market-category] .ms-enter-btn{transition:none}}
+</style>
 </head>
 <body>
 <nav id="nav" class="nav-hero nav-init">
@@ -8549,13 +8569,21 @@ window.renderSellerGrid = function() {
     const cats       = (s.cats || s.categories || []);
     const customBanner = (window.SELLER_BANNER_OVERRIDE || {})[s.id] || (window.SELLER_BANNER_OVERRIDE || {})[s.fbKey] || null;
     const catText = (Array.isArray(cats) ? cats.join(' ') : String(cats || '')).toLowerCase();
+    // Category-led stall identity: use existing seller categories only; custom seller banners always win.
     const visualByCategory = [
-      {keys:['mtumba','fashion','boutique','clothes','shoes','bags','jerseys','wear'],url:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=75'},
-      {keys:['vegetable','fruit','fresh','fish','butchery','egg','dairy','grain','food','bakery','beverage','kitchen'],url:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=75'},
-      {keys:['electronic','phone','tech','solar'],url:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=75'},
-      {keys:['home','furniture','decor','mali mali','general shop'],url:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=75'}
+      {type:'fashion',keys:['mtumba','fashion','boutique','clothes','shoes','bags','jerseys','wear'],url:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=75'},
+      {type:'fresh-food',keys:['vegetable','fruit','fresh','fish','butchery','egg','dairy','grain','food','bakery','beverage','kitchen'],url:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=75'},
+      {type:'technology',keys:['electronic','phone','tech','solar'],url:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=75'},
+      {type:'home-living',keys:['home','furniture','decor','mali mali','general shop'],url:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=75'},
+      {type:'beauty',keys:['beauty','skincare','hair product','cosmetic'],url:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=75'},
+      {type:'agriculture',keys:['agricultural','farm','seed','fertilizer','animal feed'],url:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=75'},
+      {type:'hardware',keys:['hardware','building','paint','carpentry','tools'],url:'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=75'},
+      {type:'automotive',keys:['automotive','vehicle','motor','spare part'],url:'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=75'},
+      {type:'baby-family',keys:['baby','kids','children'],url:'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=75'}
     ];
-    const bannerUrl = customBanner || ((visualByCategory.find(v => v.keys.some(k => catText.includes(k))) || {}).url) || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=75';
+    const visualTheme = visualByCategory.find(v => v.keys.some(k => catText.includes(k))) || {type:'community',url:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=75'};
+    const marketCategory = visualTheme.type;
+    const bannerUrl = customBanner || visualTheme.url;
     const ratingAgg  = window.sellerRatingAgg ? window.sellerRatingAgg(s.fbKey) : null;
     const rating     = ratingAgg ? ratingAgg.rating : (parseFloat(s.rating) || 4.8);
     const reviewCnt  = ratingAgg ? ratingAgg.reviews : (s.reviews || 0);
@@ -8581,7 +8609,7 @@ window.renderSellerGrid = function() {
     const stall_section = String.fromCharCode(65 + Math.floor((stallNum - 1) / 3));
 
     return `
-      <div class="market-stall" role="button" tabindex="0" aria-label="Enter ${s.name} stall" onclick="openFbSellerPage('${s.fbKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFbSellerPage('${s.fbKey}')}" style="--mc:${color};">
+      <div class="market-stall" data-market-category="${marketCategory}" role="button" tabindex="0" aria-label="Enter ${s.name} stall" onclick="openFbSellerPage('${s.fbKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFbSellerPage('${s.fbKey}')}" style="--mc:${color};">
         <div class="ms-num">${stall_section}${((stallNum - 1) % 3) + 1}</div>
         <div class="ms-lamp ${isOnline ? 'open' : 'closed'}" title="${isOnline ? 'Open Now' : 'Offline'}"></div>
         <div class="ms-canopy">
